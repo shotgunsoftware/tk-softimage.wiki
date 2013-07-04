@@ -1,4 +1,5 @@
-# Known Issues <!--- First header is ignored - Remove this when a second section is added to this page -->
+Welcome to the documentation for the Softimage Engine! We are still working on the documentation and hope to have some useful examples and explanations here soon! 
+
 # Known Issues
 
 * Under Linux, Softimage does not include a SQLite3 library (you will get import errors for `_sqlite3`). You can install a Python 2.5 on your system that comes with `_sqlite3` and copy the library from there to a location which is on your _PYTHONPATH_ as seen from Softimage. If nothing else Softimage's factory location for Python modules is perfectly fine.
