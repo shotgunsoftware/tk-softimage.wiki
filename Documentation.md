@@ -1,13 +1,12 @@
-WORK IN PROGRESS
+The Softimage engine contains a standard platform for integrating Shotgun Apps into Softimage.  The engine supports the usual suite of apps providing automatic file management, a well defined work-area/publish workflow, snapshot, etc.
 
-The Softimage engine contains a standard platform for integrating Shotgun Apps into Softimage.
-It is light weight and straight forward and adds a bunch of new things to Softimage.
-
-It creates a **Shotgun Menu** in Softimage on which various items are displayed:
+When the engine is loaded, a **Shotgun Menu** is provided in the main Softimage menubar:
 
 <center>
-![Tank Menu](images/menu.png)
+![Shotgun Menu](images/shotgun_menu.png)
 </center>
+
+Available Toolkit commands are displayed here.
 
 # Information for App Developers
 
@@ -21,19 +20,15 @@ Support for the Softimage engine on Linux is coming soon!
 
 Under Windows, Softimage can be configured to use either the built-in Python distribution or an external distribution - see http://download.autodesk.com/global/docs/softimage2013/en_us/userguide/index.html?url=files/userprefs528.htm,topicNumber=d30e797817 for further details.
 
-The Softimage engine comes bundled with versions of PySide & Qt for the installed versions of Python for Softimage, versions 2012 (Python 2.6 x64), 2013 (Python 2.6 x64) & 2014 (Python 2.7 x64).
+The engine is bundled with versions of PySide & Qt for the installed versions of Python for Softimage, versions 2012 (Python 2.6 x64), 2013 (Python 2.6 x64) & 2014 (Python 2.7 x64).
 
 However, if you are using an external distribution of Python then you should be sure to provide a binary compatible version of PySide & Qt as well.
 
+A good resource for Windows PySide distributions can be found here: http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
-
-
-
-
-Welcome to the documentation for the Softimage Engine! We are still working on the documentation and hope to have some useful examples and explanations here soon! 
-
-# Known Issues
-
-* Under Linux, Softimage does not include a SQLite3 library (you will get import errors for `_sqlite3`). You can install a Python 2.5 on your system that comes with `_sqlite3` and copy the library from there to a location which is on your _PYTHONPATH_ as seen from Softimage. If nothing else Softimage's factory location for Python modules is perfectly fine.
-* Under Linux, Softimage does not include an `ssl` library. Disabling https and falling back to http on your Shotgun site or installing a proxy server that can do https to http conversion may be necessary. In either case, editing the `host:` attribute in `<tank_location>/config/core/shotgun.yml` will be necessary.
-* Under Linux, when launching Softimage from Shotgun in Firefox, you may encounter difficulties importing the tank module. Starting Softimage from a standard shell and importing tank manually after having added `<tank_location>/install/core/python` to your _PYTHONPATH_ (sys.path) may resolve the issue.
+## Known Issues
+- The engine currently doesn't support Linux.
+- Although the engine will run under Softimage 2014 on Windows there are known issues and it hasn't been fully tested.  Opening the Publish dialog will cause Softimage to crash!
+- Currently modal dialogs do not block the main application (although they will block all other Qt-based dialogs).  If you find that a dialog is not responding it's likely that there is another modal dialog somewhere that is blocking it!
+- Some message/prompt dialogs may drop behind the main application window - if this happens they can be found on the Windows task-bar!
+- When using the screenshot for Multi-Publish or Multi-Snapshot, the action can crash if too much time is taken leaving the dialog off-screen!  With Multi-Publish this means the dialog never gets closed but with Multi-Snapshot, because it is Modal it will block all other Qt dialogs.  The workaround for this is to select another Qt dialog and press `escape`!
