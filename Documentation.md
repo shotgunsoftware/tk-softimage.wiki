@@ -8,6 +8,8 @@ When the engine is loaded, a **Shotgun Menu** is provided in the main Softimage 
 
 Available Toolkit commands are displayed here.
 
+Please note that the Softimage engine is quite new and there are a few known issues - please see below for a full list.
+
 # Information for App Developers
 
 ## Supported platforms
