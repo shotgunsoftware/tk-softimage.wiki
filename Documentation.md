@@ -31,6 +31,4 @@ A good resource for Windows PySide distributions can be found here: http://www.l
 ## Known Issues
 - The engine currently doesn't support Linux.
 - Although the engine will run under Softimage 2014 on Windows there are known issues and it hasn't been fully tested.  Opening the Publish dialog will cause Softimage to crash!
-- Currently modal dialogs do not block the main application (although they will block all other Qt-based dialogs).  If you find that a dialog is not responding it's likely that there is another modal dialog somewhere that is blocking it!
-- Some message/prompt dialogs may drop behind the main application window - if this happens they can be found on the Windows task-bar!
-- When using the screenshot for Multi-Publish or Multi-Snapshot, the action can crash if too much time is taken leaving the dialog off-screen!  With Multi-Publish this means the dialog never gets closed but with Multi-Snapshot, because it is Modal it will block all other Qt dialogs.  The workaround for this is to select another Qt dialog and press `escape`!
+- Qt windows created without a parent and without using the engine's `show_modal` or `show_dialog` methods will not be parented correctly to the main Softimage application.
