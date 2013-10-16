@@ -14,21 +14,76 @@ Please note that the Softimage engine is quite new and there are a few known iss
 
 ## Supported platforms
 
-The Softimage engine is currently only supported on Windows.  Only versions 2012 & 2013 are supported - Softimage 2014 will run but there are known instability issues which are currently being looked into.
+The Softimage engine currently supports Softimage 2012 & 2013 on Windows as well as experimental support for Softimage 2013 on Linux.
 
-Support for the Softimage engine on Linux is coming soon!
+Softimage 2014 is not currently supported on Linux and whilst it can be run on Windows, there are  instability issues so it's not recommended!  If 2014 support is a priority for you, please contact toolkitsupport@shotgunsoftware.com.
 
 ## PySide
 
 Under Windows, Softimage can be configured to use either the built-in Python distribution or an external distribution - see http://download.autodesk.com/global/docs/softimage2013/en_us/userguide/index.html?url=files/userprefs528.htm,topicNumber=d30e797817 for further details.
 
-The engine is bundled with versions of PySide & Qt for the installed versions of Python for Softimage, versions 2012 (Python 2.6 x64), 2013 (Python 2.6 x64) & 2014 (Python 2.7 x64).
-
-However, if you are using an external distribution of Python then you should be sure to provide a binary compatible version of PySide & Qt as well.
+The engine is bundled with versions of PySide & Qt for the installed versions of Python for Softimage, versions 2012 (Python 2.6 x64), 2013 (Python 2.6 x64) & 2014 (Python 2.7 x64).  However, if you are using an external distribution of Python then you should be sure to provide a binary compatible version of PySide & Qt as well.
 
 A good resource for Windows PySide distributions can be found here: http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
-## Known Issues
-- The engine currently doesn't support Linux.
-- Although the engine will run under Softimage 2014 on Windows there are known issues and it hasn't been fully tested.  Opening the Publish dialog will cause Softimage to crash!
-- Qt windows created without a parent and without using the engine's `show_modal` or `show_dialog` methods will not be parented correctly to the main Softimage application.
+Under Linux, Softimage has to use the built-in version of Python so for Softimage 2013, a pre-built distribution of PySide & Qt is provided as part of the engine.  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage.
+
+Because of the many different Linux distributions, there isn't a guarantee that this will work with every setup so it may be necessary to build these yourself to get things working.  Full details of how the included version was built can be found in the README included with the engine here:
+
+https://github.com/shotgunsoftware/tk-softimage/blob/master/resources/pyside121_py25_qt485_linux/README
+
+## Known Issues (Windows)
+
+**Softimage 2014 Instability**
+
+Although the engine will run under Softimage 2014 on Windows there are known issues and it hasn't been fully tested.  Opening the Publish dialog will cause Softimage to crash!
+
+**Window Parenting**
+
+Qt windows created without a parent and without using the engine's `show_modal` or `show_dialog` methods will not be parented correctly to the main Softimage application.
+
+## Known Issues (Linux)
+
+**Missing ssl & sqlite3 Libraries**
+
+In addition to requiring a very specific version of PySide (detailed above), Softimage is also missing ssl and sqlite3 libraries required by the Shotgun Python API and Toolkit.
+
+We have included these as part of the `tk-multi-launchapp` app which also adds them to the LD_LIBRARY_PATH & PYTHONPATH prior to launching Softimage.  Again though, if you have problems with these then detailed instructions for how to build them for your system can be found in the README included with the app here:
+
+https://github.com/shotgunsoftware/tk-multi-launchapp/blob/master/app_specific/softimage/linux/lib/README
+
+**Segmentation Faults In libX11.**
+
+Softimage on Linux contains an optional hack to address speed issues on certain linux distributions.  This is detailed here:
+    
+http://xsisupport.com/2011/01/19/the-case-of-the-slow-2011-startup-on-fedora-14/
+        
+This tells Softimage to use a different version of the libX11 library found in:
+        
+/usr/Softimage/Softimage_2013/Application/mainwin/mw/lib-amd64_linux_optimized/X11
+      
+If you are using this hack then you will probably get segmentation faults during calls by Qt to the libX11 library (SIGSEGV in the call stack) resulting in frequent crashing.  This is because the hack version of the libX11 library is quite old and not compatible with the version Qt was built against!
+    
+To resolve this, a new version of Qt will need to be built against a version of libX11 compatible with the Softimage hack version...
+    
+    
+**Segmentation Faults In libssl.**
+    
+If you are using a recent version of openssl, not built using the correct version of GCC (4.1.2) you may see Segmentation faults (SIGSEGV) when the Shotgun API is used.
+    
+This isn't specific to Qt/PySide but worth mentioning here as it's the second most common problem!
+    
+Please see:
+
+https://github.com/shotgunsoftware/tk-multi-launchapp/blob/master/app_specific/softimage/linux/lib/README
+
+for instructions on how to build a compatible version of openssl for Softimage 2013.
+
+**Window Parenting**
+
+Currently, Toolkit windows are not parented to the main Softimage application window on Linux.  As a work-around they are created to be topmost but this can sometimes mean that other windows (particularly confirmation dialogs) can be hidden behind them.
+
+If Softimage seems to have hung, try moving any open Toolkit windows to see if there is a dialog hiding behind it!
+
+**
+
