@@ -14,17 +14,24 @@ Please note that the Softimage engine is quite new and there are a few known iss
 
 ## Supported platforms
 
-The Softimage engine currently supports Softimage 2012 & 2013 on Windows as well as experimental support for Softimage 2013 on Linux.
+The Softimage engine currently supports Softimage 2012 & 2013 on Windows.  Additionally, it provides experimental support for Softimage 2013 on Linux.
 
-Softimage 2014 is not currently supported on Linux and whilst it can be run on Windows, there are  instability issues so it's not recommended!  If 2014 support is a priority for you, please contact toolkitsupport@shotgunsoftware.com.
+Softimage 2014 is not currently supported on Linux and whilst it can be run on Windows, there are  some instability issues so it's use is definitely not recommended!  
+
+If 2014 support is a priority for you, please contact toolkitsupport@shotgunsoftware.com.
 
 ## PySide
+
+**Windows**
 
 Under Windows, Softimage can be configured to use either the built-in Python distribution or an external distribution - see http://download.autodesk.com/global/docs/softimage2013/en_us/userguide/index.html?url=files/userprefs528.htm,topicNumber=d30e797817 for further details.
 
 The engine is bundled with versions of PySide & Qt for the installed versions of Python for Softimage, versions 2012 (Python 2.6 x64), 2013 (Python 2.6 x64) & 2014 (Python 2.7 x64).  However, if you are using an external distribution of Python then you should be sure to provide a binary compatible version of PySide & Qt as well.
 
 A good resource for Windows PySide distributions can be found here: http://www.lfd.uci.edu/~gohlke/pythonlibs/
+
+
+**Linux**
 
 Under Linux, Softimage has to use the built-in version of Python so for Softimage 2013, a pre-built distribution of PySide & Qt is provided as part of the engine.  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage.
 
