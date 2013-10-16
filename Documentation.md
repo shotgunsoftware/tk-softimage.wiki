@@ -85,5 +85,9 @@ Currently, Toolkit windows are not parented to the main Softimage application wi
 
 If Softimage seems to have hung, try moving any open Toolkit windows to see if there is a dialog hiding behind it!
 
-**
+**Softimage/Toolkit Freeze After Moving Window**
+
+You will find that when you move a modeless dialog (e.g. the Shotgun File Manager), the contents of both Softimage and the dialog will appear to freeze/hang.  This is an issue to do with the way the Qt message queue is currently implemented but unfortunately we are yet to find an alternative solution!
+
+As a simple workaround, when this happens if you just click in the main Softimage Viewport, you will find that everything starts working correctly again!
 
