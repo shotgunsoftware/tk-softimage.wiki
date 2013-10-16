@@ -33,9 +33,9 @@ A good resource for Windows PySide distributions can be found here: http://www.l
 
 **Linux**
 
-Under Linux, Softimage has to use the built-in version of Python so for Softimage 2013, a pre-built distribution of PySide & Qt is provided as part of the engine.  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage.
+Under Linux, Softimage has to use the built-in version of Python.  For Softimage 2013, a pre-built distribution of PySide & Qt is provided as part of the engine.  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage 2013.
 
-Because of the many different Linux distributions, there isn't a guarantee that this will work with every setup so it may be necessary to build these yourself to get things working.  Full details of how the included version was built can be found in the README included with the engine here:
+Because of the many different Linux distributions, there isn't a guarantee that this will work with every one so it may be necessary to rebuild these yourself to get things working.  Full details of how the included version was built can be found in the README included with the engine, here:
 
 https://github.com/shotgunsoftware/tk-softimage/blob/master/resources/pyside121_py25_qt485_linux/README
 
@@ -55,7 +55,7 @@ Qt windows created without a parent and without using the engine's `show_modal` 
 
 In addition to requiring a very specific version of PySide (detailed above), Softimage is also missing ssl and sqlite3 libraries required by the Shotgun Python API and Toolkit.
 
-We have included these as part of the `tk-multi-launchapp` app which also adds them to the LD_LIBRARY_PATH & PYTHONPATH prior to launching Softimage.  Again though, if you have problems with these then detailed instructions for how to build them for your system can be found in the README included with the app here:
+We have included these as part of the `tk-multi-launchapp` app which also adds them to the LD_LIBRARY_PATH & PYTHONPATH prior to launching Softimage.  Again though, if you have problems with these then detailed instructions for how to build them for your system can be found in the README included with the app, here:
 
 https://github.com/shotgunsoftware/tk-multi-launchapp/blob/master/app_specific/softimage/linux/lib/README
 
@@ -92,7 +92,7 @@ Currently, Toolkit windows are not parented to the main Softimage application wi
 
 If Softimage seems to have hung, try moving any open Toolkit windows to see if there is a dialog hiding behind it!
 
-**Softimage/Toolkit Freeze After Moving Window**
+**Softimage/Toolkit Freezes After Moving Window**
 
 You will find that when you move a modeless dialog (e.g. the Shotgun File Manager), the contents of both Softimage and the dialog will appear to freeze/hang.  This is an issue to do with the way the Qt message queue is currently implemented but unfortunately we are yet to find an alternative solution!
 
