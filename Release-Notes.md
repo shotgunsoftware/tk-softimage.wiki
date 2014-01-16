@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.2.7
+Updated Qt compatibility when using PyQt
+
 # v0.2.6
 Fixed issue with timer event causing problems on Windows
 
@@ -39,6 +42,8 @@ Updated icon.
 
 # v0.1.5
 Experimental Release to the App Store.
+
+
 
 
 
