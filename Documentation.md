@@ -46,6 +46,7 @@ https://github.com/shotgunsoftware/tk-softimage/blob/master/resources/pyside121_
 Although the engine will run under Softimage 2014 on Windows there are known issues and it hasn't been fully tested.  Opening the Publish dialog will cause Softimage to crash!
 
 **SSL Bug in Softimage 2014**
+
 The `_ssl.pyd` file distributed with Softimage 2014 contains a known bug which may cause slowdowns at startup. 
 We recommend backing up and then overwriting this file with the `_ssl.pyd` file you can find in Maya 2014 in order to resolve these issues. If you need more help or advice with this, don't hesitate to contact the toolkit support.
 
