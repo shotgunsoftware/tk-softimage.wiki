@@ -14,7 +14,7 @@ Please note that the Softimage engine is quite new and there are a few known iss
 
 ## Supported platforms
 
-The Softimage engine currently supports Softimage 2012 & 2013 on Windows.  Additionally, it provides experimental support for Softimage 2013 on Linux.
+The Softimage engine currently supports Softimage 2012 & 2013 on Windows and 2013 on Linux.
 
 Softimage 2014 is not currently supported on Linux and whilst it can be run on Windows, there are  some instability issues so it's use is definitely not recommended!  
 
@@ -33,11 +33,11 @@ A good resource for Windows PySide distributions can be found here: http://www.l
 
 **Linux**
 
-Under Linux, Softimage has to use the built-in version of Python.  For Softimage 2013, a pre-built distribution of PySide & Qt is provided as part of the engine.  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage 2013.
+Under Linux, Softimage has to use the built-in version of Python.  For Softimage 2013, a pre-built distribution of PySide & Qt is required and provided by [tk-framework-softimageqt](https://github.com/shotgunsoftware/tk-framework-softimageqt).  This distribution has been built using GCC 4.1.2 for Python 2.5.2, the same versions used by Softimage 2013.
 
-Because of the many different Linux distributions, there isn't a guarantee that this will work with every one so it may be necessary to rebuild these yourself to get things working.  Full details of how the included version was built can be found in the README included with the engine, here:
+Because of the many different Linux distributions, there isn't a guarantee that this will work with every one so it may be necessary to rebuild these yourself to get things working.  Full details of how the version was built can be found in the README included with the framework, here:
 
-https://github.com/shotgunsoftware/tk-softimage/blob/master/resources/pyside121_py25_qt485_linux/README
+https://github.com/shotgunsoftware/tk-framework-softimageqt/tree/master/resources/pyside121_py25_qt485_linux
 
 ## Known Issues (Windows)
 
