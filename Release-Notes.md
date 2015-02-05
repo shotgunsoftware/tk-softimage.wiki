@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.3.1
+properly display non-ascii characters in app windows and the Shotgun menu
+
 # v0.3.0
 Updated visual style to better match Maya.
 
@@ -60,6 +63,8 @@ Updated icon.
 
 # v0.1.5
 Experimental Release to the App Store.
+
+
 
 
 
