@@ -1,4 +1,4 @@
-The Softimage engine contains a standard platform for integrating Shotgun Apps into Softimage.  The engine supports the usual suite of apps providing automatic file management, a well defined work-area/publish workflow, snapshot, etc.
+The Shotgun engine for Softimage contains a standard platform for integrating Shotgun Apps into Softimage.  The engine supports the usual suite of apps providing automatic file management, a well defined work-area/publish workflow, snapshot, etc.
 
 When the engine is loaded, a **Shotgun Menu** is provided in the main Softimage menubar:
 
@@ -8,13 +8,13 @@ When the engine is loaded, a **Shotgun Menu** is provided in the main Softimage 
 
 Available Toolkit commands are displayed here.
 
-Please note that the Softimage engine is quite new and there are a few known issues - please see below for a full list.
+Please note that the Shotgun engine for Softimage is in beta and there are a few known issues - please see below for a full list.
 
 # Information for App Developers
 
 ## Supported platforms
 
-The Softimage engine currently supports Softimage 2012 & 2013 on Windows and 2013 on Linux.
+The Shotgun engine for Softimage currently supports Softimage 2012 & 2013 on Windows and 2013 on Linux.
 
 Softimage 2014 is not currently supported on Linux and whilst it can be run on Windows, there are  some instability issues so it's use is definitely not recommended!  
 
