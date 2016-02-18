@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.3.2
+**2016-Feb-18**
+
+Adds a call to log a user metric for the DCC version
+
 # v0.3.1
 properly display non-ascii characters in app windows and the Shotgun menu
 
@@ -63,6 +68,8 @@ Updated icon.
 
 # v0.1.5
 Experimental Release to the App Store.
+
+
 
 
 
